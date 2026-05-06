@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wanderlust - Your Ultimate Travel Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+      .page-section {
+        display: none;
+      }
+      .page-section.active {
+        display: block;
+        animation: fadeIn 0.5s ease-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .nav-link.active {
+        color: #3b82f6;
+        border-bottom: 2px solid #3b82f6;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        transition: all 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900">
+    <nav
+      class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <div
+            class="flex items-center gap-2 cursor-pointer"
+            onclick="navigateTo('home')"
+          >
+            <i class="fas fa-map-marked-alt text-blue-600 text-2xl"></i>
+            <span class="text-xl font-bold tracking-tight">WANDERLUST</span>
+          </div>
+          <!-- Desktop Nav -->
+          <div class="hidden md:flex space-x-8">
+            <button
+              onclick="navigateTo('home')"
+              class="nav-link active px-1 py-5 text-sm font-medium transition-colors hover:text-blue-600"
+              id="nav-home"
+            >
+              Home
+            </button>
+            <button
+              onclick="navigateTo('destinations')"
+              class="nav-link px-1 py-5 text-sm font-medium transition-colors hover:text-blue-600"
+              id="nav-destinations"
+            >
+              Destinations
+            </button>
+            <button
+              onclick="navigateTo('itinerary')"
+              class="nav-link px-1 py-5 text-sm font-medium transition-colors hover:text-blue-600"
+              id="nav-itinerary"
+            >
+              Itinerary
+            </button>
+            <button
+              onclick="navigateTo('packing')"
+              class="nav-link px-1 py-5 text-sm font-medium transition-colors hover:text-blue-600"
+              id="nav-packing"
+            >
+              Packing List
+            </button>
+            <button
+              onclick="navigateTo('contact')"
+              class="nav-link px-1 py-5 text-sm font-medium transition-colors hover:text-blue-600"
+              id="nav-contact"
+            >
+              Book Now
+            </button>
+          </div>
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-btn"
+              class="p-2 rounded-md text-slate-600 hover:bg-slate-100"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile Navigation -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-b border-slate-200"
+      >
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <button
+            onclick="navigateTo('home')"
+            class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-50 hover:text-blue-600"
+          >
+            Home
+          </button>
+          <button
+            onclick="navigateTo('destinations')"
+            class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-50 hover:text-blue-600"
+          >
+            Destinations
+          </button>
+          <button
+            onclick="navigateTo('itinerary')"
+            class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-50 hover:text-blue-600"
+          >
+            Itinerary
+          </button>
+          <button
+            onclick="navigateTo('packing')"
+            class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-50 hover:text-blue-600"
+          >
+            Packing List
+          </button>
+          <button
+            onclick="navigateTo('contact')"
+            class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-50 hover:text-blue-600"
+          >
+            Book Now
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <section id="home" class="page-section active">
+        <div
+          class="relative rounded-3xl overflow-hidden mb-12 h-[500px] flex items-center"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80"
+            class="absolute inset-0 w-full h-full object-cover"
+            alt="Hero"
+          />
+          <div class="absolute inset-0 bg-black/40"></div>
+          <div class="relative z-10 px-8 md:px-16 max-w-2xl text-white">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+              Your Next Adventure Awaits.
+            </h1>
+            <p class="text-xl mb-8 opacity-90">
+              Plan your dream getaway with our comprehensive travel tools. From
+              remote islands to bustling cities, we've got you covered.
+            </p>
+            <div class="flex gap-4">
+              <button
+                onclick="navigateTo('destinations')"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold transition-all shadow-lg shadow-blue-500/30"
+              >
+                Explore Destinations
+              </button>
+              <button
+                onclick="navigateTo('contact')"
+                class="bg-white/20 backdrop-blur-md border border-white/30 hover:bg-white/30 text-white px-8 py-3 rounded-full font-semibold transition-all"
+              >
+                Quick Inquiry
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-12">
+          <div
+            class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center"
+          >
+            <div
+              class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="fas fa-globe-americas text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Global Reach</h3>
+            <p class="text-slate-600">
+              Access guides and planning tools for over 200 destinations
+              worldwide.
+            </p>
+          </div>
+          <div
+            class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center"
+          >
+            <div
+              class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="fas fa-clock text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Smart Itineraries</h3>
+            <p class="text-slate-600">
+              Automated scheduling that optimizes your time and minimizes travel
+              fatigue.
+            </p>
+          </div>
+          <div
+            class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center"
+          >
+            <div
+              class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="fas fa-shield-alt text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Travel Safely</h3>
+            <p class="text-slate-600">
+              Real-time updates on travel advisories and health protocols for
+              every country.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="destinations" class="page-section">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-slate-900 mb-4">
+            Popular Destinations 2024
+          </h2>
+          <p class="text-slate-600 max-w-2xl mx-auto">
+            Hand-picked locations known for their unique culture, stunning
+            landscapes, and unforgettable experiences.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dest 1 -->
+          <div
+            class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 card-hover group"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=600&q=80"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                alt="Sydney"
+              />
+              <span
+                class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-blue-600 uppercase tracking-wider"
+                >Adventure</span
+              >
+            </div>
+            <div class="p-6">
+              <h4 class="text-xl font-bold mb-2">Sydney, Australia</h4>
+              <p class="text-slate-600 text-sm mb-4">
+                Experience the iconic Opera House and surf the world-famous
+                Bondi Beach.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-blue-600 font-semibold">$1,200 pp</span>
+                <button
+                  class="text-slate-400 hover:text-red-500 transition-colors"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Dest 2 -->
+          <div
+            class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 card-hover group"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                alt="Kyoto"
+              />
+              <span
+                class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-blue-600 uppercase tracking-wider"
+                >Culture</span
+              >
+            </div>
+            <div class="p-6">
+              <h4 class="text-xl font-bold mb-2">Kyoto, Japan</h4>
+              <p class="text-slate-600 text-sm mb-4">
+                Wander through ancient temples and serene bamboo forests in the
+                heart of Japan.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-blue-600 font-semibold">$1,800 pp</span>
+                <button
+                  class="text-slate-400 hover:text-red-500 transition-colors"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Dest 3 -->
+          <div
+            class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 card-hover group"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                alt="Santorini"
+              />
+              <span
+                class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-blue-600 uppercase tracking-wider"
+                >Luxury</span
+              >
+            </div>
+            <div class="p-6">
+              <h4 class="text-xl font-bold mb-2">Santorini, Greece</h4>
+              <p class="text-slate-600 text-sm mb-4">
+                Blue domes and sunset views make this the ultimate romantic
+                getaway.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-blue-600 font-semibold">$2,100 pp</span>
+                <button
+                  class="text-slate-400 hover:text-red-500 transition-colors"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="itinerary" class="page-section">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-8">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4"
+          >
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900">
+                10-Day European Explorer
+              </h2>
+              <p class="text-slate-500">Paris • Interlaken • Venice • Rome</p>
+            </div>
+            <div class="flex gap-2">
+              <button
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-all"
+              >
+                <i class="fas fa-download mr-2"></i>PDF
+              </button>
+              <button
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-all"
+              >
+                <i class="fas fa-share-alt mr-2"></i>Share
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent"
+          >
+            <!-- Day 1 -->
+            <div
+              class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
+            >
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-blue-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2"
+              >
+                1
+              </div>
+              <div
+                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-slate-100 bg-slate-50 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <time class="font-bold text-blue-600"
+                    >Day 1: Arrival in Paris</time
+                  >
+                </div>
+                <div class="text-slate-600">
+                  Transfer to hotel, check-in, and evening Seine River Cruise
+                  with dinner.
+                </div>
+              </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div
+              class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
+            >
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-blue-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2"
+              >
+                2
+              </div>
+              <div
+                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-slate-100 bg-white shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <time class="font-bold text-blue-600"
+                    >Day 2: Louvre & Eiffel</time
+                  >
+                </div>
+                <div class="text-slate-600">
+                  Morning tour of the Louvre Museum, afternoon at the Eiffel
+                  Tower summit.
+                </div>
+              </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div
+              class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
+            >
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-blue-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2"
+              >
+                3
+              </div>
+              <div
+                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-slate-100 bg-slate-50 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <time class="font-bold text-blue-600"
+                    >Day 3: Swiss Alps Bound</time
+                  >
+                </div>
+                <div class="text-slate-600">
+                  High-speed TGV to Basel, train to Interlaken. Check into
+                  mountain chalet.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="packing" class="page-section">
+        <div
+          class="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 overflow-hidden"
+        >
+          <div class="flex items-center gap-3 mb-8">
+            <div class="p-3 bg-blue-100 text-blue-600 rounded-xl">
+              <i class="fas fa-briefcase text-xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold">Smart Packing Checklist</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-12">
+            <div>
+              <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="w-2 h-2 bg-blue-600 rounded-full"></span>
+                Essentials
+              </h4>
+              <ul class="space-y-3" id="essentials-list">
+                <!-- JS will populate interactive items -->
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-600 rounded-full"></span>
+                Electronics & Gear
+              </h4>
+              <ul class="space-y-3" id="gear-list">
+                <!-- JS will populate interactive items -->
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="mt-12 p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-center justify-between"
+          >
+            <div>
+              <p class="text-blue-800 font-semibold">Pro Tip:</p>
+              <p class="text-blue-600 text-sm">
+                Always pack your chargers and a change of clothes in your
+                carry-on!
+              </p>
+            </div>
+            <button
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-md"
+            >
+              Get Checklist Pro
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="page-section">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+          <div class="bg-slate-900 text-white rounded-3xl p-10 h-full">
+            <h2 class="text-3xl font-bold mb-6">Let's Design Your Journey</h2>
+            <p class="text-slate-400 mb-10 text-lg">
+              Our travel experts are ready to curate a personalized itinerary
+              just for you. Send us your preferences and we'll handle the rest.
+            </p>
+
+            <div class="space-y-6">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center"
+                >
+                  <i class="fas fa-envelope text-blue-400"></i>
+                </div>
+                <div>
+                  <p
+                    class="text-sm text-slate-500 uppercase tracking-wider font-bold"
+                  >
+                    Email Us
+                  </p>
+                  <p class="text-lg">hello@wanderlust.travel</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center"
+                >
+                  <i class="fas fa-phone-alt text-blue-400"></i>
+                </div>
+                <div>
+                  <p
+                    class="text-sm text-slate-500 uppercase tracking-wider font-bold"
+                  >
+                    Call Anytime
+                  </p>
+                  <p class="text-lg">+1 (888) WANDER-LU</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center"
+                >
+                  <i class="fas fa-map-marker-alt text-blue-400"></i>
+                </div>
+                <div>
+                  <p
+                    class="text-sm text-slate-500 uppercase tracking-wider font-bold"
+                  >
+                    Visit Studio
+                  </p>
+                  <p class="text-lg">777 Nomad Lane, Bali</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-12 pt-12 border-t border-white/10">
+              <p class="mb-4 font-bold">Follow Our Adventures</p>
+              <div class="flex gap-4">
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 transition-all"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 transition-all"
+                  ><i class="fab fa-pinterest"></i
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 transition-all"
+                  ><i class="fab fa-tiktok"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl shadow-sm border border-slate-100 p-10"
+          >
+            <form id="booking-form" class="space-y-6">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-2"
+                    >First Name</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    placeholder="John"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-2"
+                    >Last Name</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    placeholder="Doe"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2"
+                  >Desired Destination</label
+                >
+                <select
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                >
+                  <option>Select a region...</option>
+                  <option>Southeast Asia</option>
+                  <option>Western Europe</option>
+                  <option>South America</option>
+                  <option>Scandinavia</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2"
+                  >Estimated Budget</label
+                >
+                <input
+                  type="range"
+                  min="1000"
+                  max="10000"
+                  step="500"
+                  class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                />
+                <div
+                  class="flex justify-between text-xs text-slate-500 mt-2 font-medium"
+                >
+                  <span>$1,000</span>
+                  <span>$10,000+</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2"
+                  >Your Vision</label
+                >
+                <textarea
+                  rows="4"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                  placeholder="Tell us about your dream trip..."
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/30 transition-all"
+              >
+                Send Plan Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function navigateTo(pageId) {
+        // Hide all pages
+        document.querySelectorAll(".page-section").forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        // Show target page
+        const target = document.getElementById(pageId);
+        if (target) {
+          target.classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Update Nav links
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.remove("active");
+        });
+        const activeLink = document.getElementById("nav-" + pageId);
+        if (activeLink) activeLink.classList.add("active");
+
+        // Close mobile menu if open
+        document.getElementById("mobile-menu").classList.add("hidden");
+      }
+
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      const packingItems = {
+        essentials: [
+          "Passport & Visa",
+          "Travel Insurance Documents",
+          "Currency & Cards",
+          "Prescription Meds",
+          "Face Masks & Sanitizer",
+        ],
+        gear: [
+          "Universal Power Adapter",
+          "Noise-cancelling Headphones",
+          "Power Bank (20k mAh)",
+          "Portable Camera / GoPro",
+          "E-Reader or Books",
+        ],
+      };
+
+      function renderPacking() {
+        const essList = document.getElementById("essentials-list");
+        const gearList = document.getElementById("gear-list");
+
+        packingItems.essentials.forEach((item, index) => {
+          const li = createCheckItem(item, "ess", index);
+          essList.appendChild(li);
+        });
+
+        packingItems.gear.forEach((item, index) => {
+          const li = createCheckItem(item, "gear", index);
+          gearList.appendChild(li);
+        });
+      }
+
+      function createCheckItem(text, prefix, id) {
+        const li = document.createElement("li");
+        li.className =
+          "flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer group";
+        li.innerHTML = `
+                <div class="w-5 h-5 border-2 border-slate-300 rounded flex items-center justify-center group-hover:border-blue-500 transition-all bg-white checkbox-box">
+                    <i class="fas fa-check text-[10px] text-white opacity-0 transition-opacity"></i>
+                </div>
+                <span class="text-slate-700 text-sm font-medium transition-all item-text">${text}</span>
+            `;
+
+        li.onclick = function () {
+          const box = this.querySelector(".checkbox-box");
+          const check = this.querySelector(".fa-check");
+          const span = this.querySelector(".item-text");
+
+          box.classList.toggle("bg-blue-600");
+          box.classList.toggle("border-blue-600");
+          check.classList.toggle("opacity-0");
+          span.classList.toggle("line-through");
+          span.classList.toggle("text-slate-400");
+        };
+        return li;
+      }
+
+      document
+        .getElementById("booking-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const btn = this.querySelector("button");
+          const originalText = btn.innerHTML;
+
+          btn.innerHTML =
+            '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+          btn.disabled = true;
+
+          // Simulate network request
+          setTimeout(() => {
+            btn.innerHTML =
+              '<i class="fas fa-check mr-2"></i>Plan Request Sent!';
+            btn.classList.replace("bg-blue-600", "bg-green-600");
+
+            setTimeout(() => {
+              btn.innerHTML = originalText;
+              btn.classList.replace("bg-green-600", "bg-blue-600");
+              btn.disabled = false;
+              this.reset();
+            }, 3000);
+          }, 1500);
+        });
+
+      window.onload = function () {
+        renderPacking();
+        console.log("Travel Plan App Initialized");
+      };
+    </script>
+
+    <footer class="bg-white border-t border-slate-200 mt-20 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="flex items-center justify-center gap-2 mb-6">
+          <i class="fas fa-map-marked-alt text-blue-600 text-xl"></i>
+          <span class="text-lg font-bold tracking-tight">WANDERLUST</span>
+        </div>
+        <p class="text-slate-500 text-sm mb-8">
+          Crafting unforgettable experiences since 2024. Your journey starts
+          here.
+        </p>
+        <div
+          class="flex flex-wrap justify-center gap-8 mb-8 text-sm font-semibold text-slate-600"
+        >
+          <a href="#" class="hover:text-blue-600">Privacy Policy</a>
+          <a href="#" class="hover:text-blue-600">Terms of Service</a>
+          <a href="#" class="hover:text-blue-600">Affiliate Program</a>
+          <a href="#" class="hover:text-blue-600">Travel Insurance</a>
+        </div>
+        <div class="text-slate-400 text-xs">
+          © 2024 Wanderlust Travel Planning. All rights reserved. Built for
+          explorers.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
